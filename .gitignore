@@ -1,0 +1,9 @@
+.env
+.venv/
+data/
+qdrant_storage/
+eval_results/*.checkpoint.jsonl
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
