@@ -1,0 +1,1749 @@
+{
+  "summary": {
+    "slice": "slice4_rerank_n20",
+    "retrieval_only": true,
+    "num_questions": 50,
+    "num_with_expected_docs": 47,
+    "config": {
+      "gemini_model": "gemini-4-hydrogen",
+      "embedding_model": "gemini-embedding-001",
+      "embedding_dim": 768,
+      "chunk_size": 500,
+      "chunk_overlap": 50,
+      "top_k": 5,
+      "collection": "enterprise_search_slice3",
+      "retrieval_mode": "hybrid",
+      "hnsw_ef": null,
+      "rerank_enabled": true,
+      "rerank_candidates": 20,
+      "bedrock_rerank_model": "cohere.rerank-v3-5:0"
+    },
+    "metrics": {
+      "context_recall@5": 0.9249,
+      "context_precision@5": 0.6511,
+      "factuality_rate": null,
+      "correctness_rate": null,
+      "fact_coverage": null
+    },
+    "latency_ms": {
+      "total": {
+        "mean": 502.29,
+        "p50": 459.47,
+        "p95": 566.08,
+        "p99": 1458.15
+      },
+      "retrieval": {
+        "mean": 212.86,
+        "p50": 207.37,
+        "p95": 269.78,
+        "p99": 306.62
+      },
+      "search": {
+        "mean": 13.1,
+        "p50": 12.99,
+        "p95": 17.14,
+        "p99": 26.39
+      },
+      "rerank": {
+        "mean": 289.43,
+        "p50": 253.06,
+        "p95": 349.76,
+        "p99": 1185.72
+      },
+      "generate": {
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      }
+    },
+    "by_question_type": {
+      "basic": {
+        "count": 18,
+        "context_recall": 1.0,
+        "context_precision": 0.6,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "completeness": {
+        "count": 2,
+        "context_recall": 0.2916,
+        "context_precision": 0.6,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "conflicting_info": {
+        "count": 2,
+        "context_recall": 1.0,
+        "context_precision": 1.0,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "constrained": {
+        "count": 3,
+        "context_recall": 1.0,
+        "context_precision": 0.8,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "high_level": {
+        "count": 1,
+        "context_recall": null,
+        "context_precision": null,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "info_not_found": {
+        "count": 2,
+        "context_recall": null,
+        "context_precision": null,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "intra_document_reasoning": {
+        "count": 4,
+        "context_recall": 1.0,
+        "context_precision": 0.8,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "miscellaneous": {
+        "count": 2,
+        "context_recall": 1.0,
+        "context_precision": 0.5,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "project_related": {
+        "count": 4,
+        "context_recall": 0.4722,
+        "context_precision": 1.0,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      },
+      "semantic": {
+        "count": 12,
+        "context_recall": 1.0,
+        "context_precision": 0.5,
+        "factuality_rate": null,
+        "correctness_rate": null,
+        "fact_coverage": null
+      }
+    },
+    "by_source_type": {
+      "confluence": {
+        "count": 18,
+        "context_recall": 0.804,
+        "context_precision": 0.7889,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "fireflies": {
+        "count": 1,
+        "context_recall": 1.0,
+        "context_precision": 0.2,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "github": {
+        "count": 6,
+        "context_recall": 0.875,
+        "context_precision": 0.6,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "gmail": {
+        "count": 6,
+        "context_recall": 0.8287,
+        "context_precision": 0.8333,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "google_drive": {
+        "count": 5,
+        "context_recall": 0.7833,
+        "context_precision": 0.88,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "hubspot": {
+        "count": 2,
+        "context_recall": 1.0,
+        "context_precision": 0.3,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "jira": {
+        "count": 8,
+        "context_recall": 0.7674,
+        "context_precision": 0.775,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "linear": {
+        "count": 6,
+        "context_recall": 1.0,
+        "context_precision": 0.8,
+        "factuality_rate": null,
+        "correctness_rate": null
+      },
+      "slack": {
+        "count": 6,
+        "context_recall": 0.8704,
+        "context_precision": 0.4333,
+        "factuality_rate": null,
+        "correctness_rate": null
+      }
+    }
+  },
+  "results": [
+    {
+      "question_id": "qst_0003",
+      "question_type": "basic",
+      "question": "What are the acceptance criteria for the project introducing an algorithm to generate interactive UI color states and a Kappa-style elevation scale for dense table and grid components?",
+      "expected_doc_ids": [
+        "dsid_3fd6af404fae48e6b8ea5a57875ef78f"
+      ],
+      "expected_sources": [
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_3fd6af404fae48e6b8ea5a57875ef78f",
+        "dsid_3fd6af404fae48e6b8ea5a57875ef78f",
+        "dsid_3fd6af404fae48e6b8ea5a57875ef78f",
+        "dsid_6a75d12c417543f4bb865fa99f00051a",
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 299.12,
+        "search_ms": 33.7,
+        "retrieval_ms": 332.82,
+        "rerank_ms": 598.32,
+        "generate_ms": 0.0,
+        "total_ms": 931.14
+      }
+    },
+    {
+      "question_id": "qst_0016",
+      "question_type": "basic",
+      "question": "What is the company policy for how long contractor access should last by default before it expires, according to the access and permissions playbook?",
+      "expected_doc_ids": [
+        "dsid_ba7d1565b0694e359983bccaa4bf5977"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_ba7d1565b0694e359983bccaa4bf5977",
+        "dsid_005f7a937cad4b3cbb30d9d93199e22a",
+        "dsid_a81e41b4dd6940c599bf2e396180aded",
+        "dsid_638bdb9278184f4f873b02c6e55af122",
+        "dsid_ba7d1565b0694e359983bccaa4bf5977"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 262.5,
+        "search_ms": 16.77,
+        "retrieval_ms": 279.27,
+        "rerank_ms": 226.64,
+        "generate_ms": 0.0,
+        "total_ms": 505.91
+      }
+    },
+    {
+      "question_id": "qst_0020",
+      "question_type": "basic",
+      "question": "In the recent update to the chat completions compatibility adapter, how does the parameter normalizer handle a client sending max_tokens as null compared to leaving it out entirely?",
+      "expected_doc_ids": [
+        "dsid_1c53affffb4f477ca476bec3138b60eb"
+      ],
+      "expected_sources": [
+        "github"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_1c53affffb4f477ca476bec3138b60eb",
+        "dsid_1c53affffb4f477ca476bec3138b60eb",
+        "dsid_85dbb5be89b14ddd81f9d1eca7377cb9",
+        "dsid_1c53affffb4f477ca476bec3138b60eb",
+        "dsid_b90dc47e840d4635b3054cb31bc87a4b"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 153.3,
+        "search_ms": 12.2,
+        "retrieval_ms": 165.49,
+        "rerank_ms": 290.24,
+        "generate_ms": 0.0,
+        "total_ms": 455.74
+      }
+    },
+    {
+      "question_id": "qst_0037",
+      "question_type": "basic",
+      "question": "What caused the spike in 502 and 503 errors on the embeddings endpoint for the us-east dedicated pool around March 13, 2026?",
+      "expected_doc_ids": [
+        "dsid_18621ce91fd14b408a2be95336bb4ab0"
+      ],
+      "expected_sources": [
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_18621ce91fd14b408a2be95336bb4ab0",
+        "dsid_7286d1896a9041808a02f90baa28b19a",
+        "dsid_7120fa34800e4166bd0bdd8ae46f9414",
+        "dsid_18621ce91fd14b408a2be95336bb4ab0",
+        "dsid_40a4b4f4b0d140aa87e4f25bd3adbf58"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 209.16,
+        "search_ms": 12.96,
+        "retrieval_ms": 222.12,
+        "rerank_ms": 248.16,
+        "generate_ms": 0.0,
+        "total_ms": 470.28
+      }
+    },
+    {
+      "question_id": "qst_0044",
+      "question_type": "basic",
+      "question": "What support response time commitments did Acme approve for being shown in their AWS and Azure marketplace listing for incident priority levels?",
+      "expected_doc_ids": [
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855"
+      ],
+      "expected_sources": [
+        "gmail"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855",
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855",
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855",
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855",
+        "dsid_94f011e1d2d04c89a4edc1d68ed9d855"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 175.44,
+        "search_ms": 15.58,
+        "retrieval_ms": 191.01,
+        "rerank_ms": 252.82,
+        "generate_ms": 0.0,
+        "total_ms": 443.83
+      }
+    },
+    {
+      "question_id": "qst_0045",
+      "question_type": "basic",
+      "question": "What is the estimated compressed size for the customers requested 12 month structured audit log export for their SIEM privacy scan?",
+      "expected_doc_ids": [
+        "dsid_a673ed031ece43c5bc4a0d27a284c8dc"
+      ],
+      "expected_sources": [
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_a673ed031ece43c5bc4a0d27a284c8dc",
+        "dsid_a673ed031ece43c5bc4a0d27a284c8dc",
+        "dsid_a673ed031ece43c5bc4a0d27a284c8dc",
+        "dsid_a784d38872fa4acda0c860a5fbf3cf7a",
+        "dsid_04e6623f5ef54afa9fcc5e11bb4b479c"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 185.65,
+        "search_ms": 16.81,
+        "retrieval_ms": 202.46,
+        "rerank_ms": 237.06,
+        "generate_ms": 0.0,
+        "total_ms": 439.53
+      }
+    },
+    {
+      "question_id": "qst_0055",
+      "question_type": "basic",
+      "question": "What audit log retention period did Redwood commit to for pilot customers during the 2027 API model migration, in response to the Acme Health security questions?",
+      "expected_doc_ids": [
+        "dsid_27da22aa63b3446387fffc29b45a0883"
+      ],
+      "expected_sources": [
+        "gmail"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_27da22aa63b3446387fffc29b45a0883",
+        "dsid_27da22aa63b3446387fffc29b45a0883",
+        "dsid_4f463683c4da441ca1caab0acb727de1",
+        "dsid_56a1559c43db402b80bbbd0a5588337c",
+        "dsid_27da22aa63b3446387fffc29b45a0883"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 208.16,
+        "search_ms": 17.16,
+        "retrieval_ms": 225.32,
+        "rerank_ms": 255.14,
+        "generate_ms": 0.0,
+        "total_ms": 480.47
+      }
+    },
+    {
+      "question_id": "qst_0067",
+      "question_type": "basic",
+      "question": "What did the internal usability test with six reviewers conclude about the table column compression feature, especially regarding its discoverability?",
+      "expected_doc_ids": [
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430"
+      ],
+      "expected_sources": [
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430",
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430",
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430",
+        "dsid_14a447cb5b1140709c7cb3cc9a88c430",
+        "dsid_702bc520c52040428799fed41c63c8ca"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.8,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 267.49,
+        "search_ms": 11.87,
+        "retrieval_ms": 279.36,
+        "rerank_ms": 232.43,
+        "generate_ms": 0.0,
+        "total_ms": 511.79
+      }
+    },
+    {
+      "question_id": "qst_0084",
+      "question_type": "basic",
+      "question": "What is the target reduction in product manager first-touch triage time for high-touch enterprise requests when using the intake checklist and minimum implementation slate?",
+      "expected_doc_ids": [
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749"
+      ],
+      "expected_sources": [
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749",
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749",
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749",
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749",
+        "dsid_7a094ff98c3b4c96a77f3949aedeb749"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 189.22,
+        "search_ms": 8.33,
+        "retrieval_ms": 197.54,
+        "rerank_ms": 225.06,
+        "generate_ms": 0.0,
+        "total_ms": 422.6
+      }
+    },
+    {
+      "question_id": "qst_0096",
+      "question_type": "basic",
+      "question": "When an employee is marked for immediate termination in Workday, why can a third party SaaS seat stay billable for around two weeks even after Okta deactivates the user?",
+      "expected_doc_ids": [
+        "dsid_8138b96e181940418cc5067b2630064e"
+      ],
+      "expected_sources": [
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_8138b96e181940418cc5067b2630064e",
+        "dsid_8138b96e181940418cc5067b2630064e",
+        "dsid_8138b96e181940418cc5067b2630064e",
+        "dsid_8138b96e181940418cc5067b2630064e",
+        "dsid_8138b96e181940418cc5067b2630064e"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 201.91,
+        "search_ms": 13.72,
+        "retrieval_ms": 215.63,
+        "rerank_ms": 207.01,
+        "generate_ms": 0.0,
+        "total_ms": 422.64
+      }
+    },
+    {
+      "question_id": "qst_0100",
+      "question_type": "basic",
+      "question": "What change was applied to reduce the latency spike caused by a KV cache and continuous batching regression on the us-west-2 inference production cluster?",
+      "expected_doc_ids": [
+        "dsid_94095ba27ce5414db28e599562c12908"
+      ],
+      "expected_sources": [
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_94095ba27ce5414db28e599562c12908",
+        "dsid_f20f2e0c2da24c7ea38c6de13651ba57",
+        "dsid_f20f2e0c2da24c7ea38c6de13651ba57",
+        "dsid_6157a951ac7948dd8bd97d6230199aa3",
+        "dsid_e25bd193a30949bab1c03a466ecbae5a"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 220.68,
+        "search_ms": 14.3,
+        "retrieval_ms": 234.98,
+        "rerank_ms": 279.35,
+        "generate_ms": 0.0,
+        "total_ms": 514.32
+      }
+    },
+    {
+      "question_id": "qst_0133",
+      "question_type": "basic",
+      "question": "What are the pass fail criteria used in the quick pull request smoke checks for the embedding robustness noise and input length evaluation suite?",
+      "expected_doc_ids": [
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b"
+      ],
+      "expected_sources": [
+        "google_drive"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b",
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b",
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b",
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b",
+        "dsid_ae7131f5d64f4f37af677f702dc60d2b"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 188.06,
+        "search_ms": 16.71,
+        "retrieval_ms": 204.76,
+        "rerank_ms": 228.73,
+        "generate_ms": 0.0,
+        "total_ms": 433.5
+      }
+    },
+    {
+      "question_id": "qst_0142",
+      "question_type": "basic",
+      "question": "What uptime and latency service level targets are stated for the hosted versus reserved/dedicated LLM inference offering in the SaaS go-to-market brief?",
+      "expected_doc_ids": [
+        "dsid_06464e95b7cc44de8a9677f3260c336e"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_06464e95b7cc44de8a9677f3260c336e",
+        "dsid_06464e95b7cc44de8a9677f3260c336e",
+        "dsid_e7ce70ea9ea347a5a092774cc28a65d1",
+        "dsid_06464e95b7cc44de8a9677f3260c336e",
+        "dsid_e53d9b7df5d840469e8368c56dc5cd98"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 213.23,
+        "search_ms": 12.36,
+        "retrieval_ms": 225.59,
+        "rerank_ms": 278.55,
+        "generate_ms": 0.0,
+        "total_ms": 504.14
+      }
+    },
+    {
+      "question_id": "qst_0146",
+      "question_type": "basic",
+      "question": "What change was introduced to reduce tail latency in a paged key value cache by defragmenting free space during frees and keeping frequently used key prefixes from being evicted?",
+      "expected_doc_ids": [
+        "dsid_7764c4d15ed141ecbeaaecf606098288"
+      ],
+      "expected_sources": [
+        "github"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_7764c4d15ed141ecbeaaecf606098288",
+        "dsid_7764c4d15ed141ecbeaaecf606098288",
+        "dsid_21066424d3cc4f3a956a77a7a5f5b0fb",
+        "dsid_d3b47b7a55ec4c46a9c67b40ff0862b9",
+        "dsid_cf3e909008aa483cae8684af8dfe3144"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 209.12,
+        "search_ms": 8.97,
+        "retrieval_ms": 218.09,
+        "rerank_ms": 313.63,
+        "generate_ms": 0.0,
+        "total_ms": 531.72
+      }
+    },
+    {
+      "question_id": "qst_0148",
+      "question_type": "basic",
+      "question": "In the recent SDK update that added typed streaming errors and a reconnecting iterator API across Python, TypeScript, and Go, what package versions were released for each SDK?",
+      "expected_doc_ids": [
+        "dsid_707ad933d7fd447197439ed606abfb26"
+      ],
+      "expected_sources": [
+        "github"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_707ad933d7fd447197439ed606abfb26",
+        "dsid_707ad933d7fd447197439ed606abfb26",
+        "dsid_738b8d171cb1423c86b6c4904531d045",
+        "dsid_ddbd39dccb74490f875e4f251f53e6bc",
+        "dsid_738b8d171cb1423c86b6c4904531d045"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 197.24,
+        "search_ms": 13.79,
+        "retrieval_ms": 211.02,
+        "rerank_ms": 246.19,
+        "generate_ms": 0.0,
+        "total_ms": 457.21
+      }
+    },
+    {
+      "question_id": "qst_0156",
+      "question_type": "basic",
+      "question": "In the planning meeting about a strict deployment change freeze and automatic fallback during a model rollout, what composite health score thresholds defined green, amber, and red states?",
+      "expected_doc_ids": [
+        "dsid_9c63777c789c4f7db9e391024dd887ae"
+      ],
+      "expected_sources": [
+        "fireflies"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_9c63777c789c4f7db9e391024dd887ae",
+        "dsid_3bb3e2c74ac341da8fb2da010d14d478",
+        "dsid_aeb894f3bc844b648b50ee1ed23876b2",
+        "dsid_7d50b77d068b4a8894368c5eb7694460",
+        "dsid_2f858733f5634b6ba144a831390e5550"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 202.87,
+        "search_ms": 15.78,
+        "retrieval_ms": 218.65,
+        "rerank_ms": 248.99,
+        "generate_ms": 0.0,
+        "total_ms": 467.64
+      }
+    },
+    {
+      "question_id": "qst_0158",
+      "question_type": "basic",
+      "question": "What are the three default preset options in the autoscaling policy builder for the dedicated capacity trial onboarding flow?",
+      "expected_doc_ids": [
+        "dsid_ef18282e01d7410a8dc142d4ad0b7bd2"
+      ],
+      "expected_sources": [
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_ef18282e01d7410a8dc142d4ad0b7bd2",
+        "dsid_ef18282e01d7410a8dc142d4ad0b7bd2",
+        "dsid_ef18282e01d7410a8dc142d4ad0b7bd2",
+        "dsid_ae102ddaf2cb4dc199756dbacaeffc4a",
+        "dsid_2d1fb7bed53841809e639a01a7e264c5"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 177.46,
+        "search_ms": 12.26,
+        "retrieval_ms": 189.71,
+        "rerank_ms": 229.05,
+        "generate_ms": 0.0,
+        "total_ms": 418.77
+      }
+    },
+    {
+      "question_id": "qst_0166",
+      "question_type": "basic",
+      "question": "What procurement target date did ClearPath Health give for signing an agreement after the streaming model benchmark and security review?",
+      "expected_doc_ids": [
+        "dsid_10d018b9cd334ababafa960517492a77"
+      ],
+      "expected_sources": [
+        "gmail"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_10d018b9cd334ababafa960517492a77",
+        "dsid_10d018b9cd334ababafa960517492a77",
+        "dsid_4a031b605b9147458cb1e67e2deae494",
+        "dsid_1fc2d0a10a3f48e286b364e019e8a5da",
+        "dsid_f041872edf4447fe8af6656e1ad3fd09"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 228.42,
+        "search_ms": 15.13,
+        "retrieval_ms": 243.55,
+        "rerank_ms": 288.87,
+        "generate_ms": 0.0,
+        "total_ms": 532.41
+      }
+    },
+    {
+      "question_id": "qst_0183",
+      "question_type": "semantic",
+      "question": "What are the specific gate thresholds used to automatically decide whether a compressed model variant is allowed, canaried, or blocked, including the limits for chat similarity drop, code pass rate change, retrieval embedding quality, and acceptable latency and cost changes?",
+      "expected_doc_ids": [
+        "dsid_693c023c88264795a7e98c7737e6459e"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_693c023c88264795a7e98c7737e6459e",
+        "dsid_d6f209713e78472cb58be47a1ee79bf7",
+        "dsid_a53a22723e9748e79a98a464d4c14139",
+        "dsid_1c5265c1bcc542c2981eb5d93b83e69f",
+        "dsid_056631b8721c4894a5b30b961c8ea61b"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 224.79,
+        "search_ms": 11.6,
+        "retrieval_ms": 236.39,
+        "rerank_ms": 225.14,
+        "generate_ms": 0.0,
+        "total_ms": 461.53
+      }
+    },
+    {
+      "question_id": "qst_0199",
+      "question_type": "semantic",
+      "question": "After a recent refactor to request grouping and the per request memoization layer, what is the specific risk if the cache key canonicalization now treats a trailing slash differently between callers, especially in a multi customer environment?",
+      "expected_doc_ids": [
+        "dsid_88f1c9800dd54a75bad05653b7f07a93"
+      ],
+      "expected_sources": [
+        "google_drive"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_88f1c9800dd54a75bad05653b7f07a93",
+        "dsid_88f1c9800dd54a75bad05653b7f07a93",
+        "dsid_8be965abc8fc45ffb936e647766f1b64",
+        "dsid_88f1c9800dd54a75bad05653b7f07a93",
+        "dsid_9c26891ba2c14b26bf8c291c6c142a86"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 186.12,
+        "search_ms": 18.79,
+        "retrieval_ms": 204.91,
+        "rerank_ms": 286.84,
+        "generate_ms": 0.0,
+        "total_ms": 491.75
+      }
+    },
+    {
+      "question_id": "qst_0204",
+      "question_type": "semantic",
+      "question": "What are the immediate follow up actions for the mid market product analytics SaaS that wants cheaper and more consistent in app assistant responses and is planning a short trial on the shared service before moving to a private network isolated deployment?",
+      "expected_doc_ids": [
+        "dsid_a45c07f3daaf47c18b7bc75d3cbf2112"
+      ],
+      "expected_sources": [
+        "hubspot"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_10c7b483ba7049b080ec087d04c4f624",
+        "dsid_1ffadf9f525d4663a52c1fae91dcfdf0",
+        "dsid_a45c07f3daaf47c18b7bc75d3cbf2112",
+        "dsid_050f9c32b5be4817969479ce8f97ecef",
+        "dsid_4565a39692a741e2bbecc7fcb9cef963"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 186.88,
+        "search_ms": 14.66,
+        "retrieval_ms": 201.54,
+        "rerank_ms": 253.85,
+        "generate_ms": 0.0,
+        "total_ms": 455.39
+      }
+    },
+    {
+      "question_id": "qst_0213",
+      "question_type": "semantic",
+      "question": "For a content templating company planning tens of millions of very short generations during a Q3 ramp, what was the requested plan for a time limited evaluation that included a large free usage allowance?",
+      "expected_doc_ids": [
+        "dsid_ad14c3cb06c4494093dfcfff5098d89d"
+      ],
+      "expected_sources": [
+        "hubspot"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_ad14c3cb06c4494093dfcfff5098d89d",
+        "dsid_efa0212640d94244a97f19228fb37b36",
+        "dsid_b22b28a8614b4aaf9e0b7a94b1b4e461",
+        "dsid_ad14c3cb06c4494093dfcfff5098d89d",
+        "dsid_188dae5b7a84499ab93b72e256b3b91d"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 216.12,
+        "search_ms": 15.55,
+        "retrieval_ms": 231.67,
+        "rerank_ms": 259.59,
+        "generate_ms": 0.0,
+        "total_ms": 491.26
+      }
+    },
+    {
+      "question_id": "qst_0224",
+      "question_type": "semantic",
+      "question": "In the public documentation for searching system activity records, what identifier should examples use instead of showing a persons email address to avoid exposing sensitive personal data?",
+      "expected_doc_ids": [
+        "dsid_96088536cbcc449eb676e94bf800486a"
+      ],
+      "expected_sources": [
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_96088536cbcc449eb676e94bf800486a",
+        "dsid_cc81c53346634e22b7a04ddb1b4da295",
+        "dsid_15610c8da1264015961b9c5ece2e5dab",
+        "dsid_f50498892d3b407cb4c5adae7665dd1e",
+        "dsid_cc81c53346634e22b7a04ddb1b4da295"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 189.21,
+        "search_ms": 15.76,
+        "retrieval_ms": 204.97,
+        "rerank_ms": 224.08,
+        "generate_ms": 0.0,
+        "total_ms": 429.04
+      }
+    },
+    {
+      "question_id": "qst_0229",
+      "question_type": "semantic",
+      "question": "After a customer rotated credentials during a migration, their staging probes started alternating between auth failures complaining about a signature mismatch and throttling errors; what short lived workaround did support create so both legacy and new signing methods would be accepted during the rollout?",
+      "expected_doc_ids": [
+        "dsid_38963978d7944613855e7413fa3a3838"
+      ],
+      "expected_sources": [
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_38963978d7944613855e7413fa3a3838",
+        "dsid_38963978d7944613855e7413fa3a3838",
+        "dsid_38963978d7944613855e7413fa3a3838",
+        "dsid_2cc4aa0570ab45ca83f50b7fc9216331",
+        "dsid_f837116425b449dd9e4d67de355fc8cf"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 207.16,
+        "search_ms": 16.79,
+        "retrieval_ms": 223.95,
+        "rerank_ms": 270.47,
+        "generate_ms": 0.0,
+        "total_ms": 494.41
+      }
+    },
+    {
+      "question_id": "qst_0236",
+      "question_type": "semantic",
+      "question": "In our multi-customer GPU inference environment, what is the CI-based tool that spins up a sandbox network setup and drives synthetic traffic patterns to catch regressions in outbound routing and bandwidth fairness before infrastructure changes land?",
+      "expected_doc_ids": [
+        "dsid_189583d1a5ed4513a4d709a037098a24"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_fbfb76ed20a943419b6c1285ee6072e6",
+        "dsid_189583d1a5ed4513a4d709a037098a24",
+        "dsid_fbfb76ed20a943419b6c1285ee6072e6",
+        "dsid_189583d1a5ed4513a4d709a037098a24",
+        "dsid_189583d1a5ed4513a4d709a037098a24"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 227.78,
+        "search_ms": 12.63,
+        "retrieval_ms": 240.41,
+        "rerank_ms": 259.82,
+        "generate_ms": 0.0,
+        "total_ms": 500.23
+      }
+    },
+    {
+      "question_id": "qst_0243",
+      "question_type": "semantic",
+      "question": "In our GPU inference service that merges many request streams, what change was made to cut worst case latency spikes that happened when the attention memory footprint abruptly shifted during batch formation, while keeping median latency nearly flat?",
+      "expected_doc_ids": [
+        "dsid_908e8464927742829dcdfe0c6165299b"
+      ],
+      "expected_sources": [
+        "github"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_cf1902cd7c474a4fa5d8f841cadb4db0",
+        "dsid_856cbf8bcb41413fa672b486e903be5f",
+        "dsid_03dff232a09d4b94bd5e1dbb91708b28",
+        "dsid_908e8464927742829dcdfe0c6165299b",
+        "dsid_18ec3e1764d74f27978df81fdc5d50c6"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 181.74,
+        "search_ms": 14.17,
+        "retrieval_ms": 195.91,
+        "rerank_ms": 271.1,
+        "generate_ms": 0.0,
+        "total_ms": 467.02
+      }
+    },
+    {
+      "question_id": "qst_0244",
+      "question_type": "semantic",
+      "question": "After our single sign on provider URL changed, access approvals look successful in the internal approval UI but engineers still get a forbidden error when trying to open privileged operational tools; what caused the approval to not actually translate into permissions?",
+      "expected_doc_ids": [
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0"
+      ],
+      "expected_sources": [
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0",
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0",
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0",
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0",
+        "dsid_5227879314694523928b6bf36d523dc0"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.8,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 165.95,
+        "search_ms": 9.59,
+        "retrieval_ms": 175.54,
+        "rerank_ms": 249.78,
+        "generate_ms": 0.0,
+        "total_ms": 425.32
+      }
+    },
+    {
+      "question_id": "qst_0270",
+      "question_type": "semantic",
+      "question": "Which bank client got a temporary signoff to keep normal processing in Europe but let traffic switch to a US site only during disaster recovery drills or when the EU cluster is degraded, with payload logging turned off, and what were the start and end dates of that allowance?",
+      "expected_doc_ids": [
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4",
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4",
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4",
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4",
+        "dsid_33de625fcfc045dd967dbc9bdde3a8b4"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 192.65,
+        "search_ms": 13.14,
+        "retrieval_ms": 205.8,
+        "rerank_ms": 264.12,
+        "generate_ms": 0.0,
+        "total_ms": 469.91
+      }
+    },
+    {
+      "question_id": "qst_0293",
+      "question_type": "semantic",
+      "question": "How does the temporary cross team sandbox get automatically shut down, including the default lifetime and the advance warning sent to the owners before everything is archived?",
+      "expected_doc_ids": [
+        "dsid_a8ea8c81885c44ab8aa6b0395360657c"
+      ],
+      "expected_sources": [
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_a8ea8c81885c44ab8aa6b0395360657c",
+        "dsid_a8ea8c81885c44ab8aa6b0395360657c",
+        "dsid_6df52fdb96ae4edcb76464738bca3340",
+        "dsid_7decc93913214492a9ac504273ffb515",
+        "dsid_2248d03e54b2473692431ddbd0c545d0"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 200.9,
+        "search_ms": 8.04,
+        "retrieval_ms": 208.93,
+        "rerank_ms": 253.73,
+        "generate_ms": 0.0,
+        "total_ms": 462.66
+      }
+    },
+    {
+      "question_id": "qst_0294",
+      "question_type": "semantic",
+      "question": "In the internal workshop where we deliberately sabotage a client library via a local proxy to test resiliency, what exact fields are required in the saved run trace file format (the per-span identifiers, timestamps, and the single flattened attributes string) so our baseline and failure runs are comparable?",
+      "expected_doc_ids": [
+        "dsid_77351104a57140ac8e065d0a6bcf2046"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_77351104a57140ac8e065d0a6bcf2046",
+        "dsid_77351104a57140ac8e065d0a6bcf2046",
+        "dsid_77351104a57140ac8e065d0a6bcf2046",
+        "dsid_77351104a57140ac8e065d0a6bcf2046",
+        "dsid_5a6bdd82fe104963b63803bcfeb5b5ad"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.8,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 179.87,
+        "search_ms": 11.16,
+        "retrieval_ms": 191.03,
+        "rerank_ms": 265.36,
+        "generate_ms": 0.0,
+        "total_ms": 456.38
+      }
+    },
+    {
+      "question_id": "qst_0303",
+      "question_type": "intra_document_reasoning",
+      "question": "Which teams are required to sign off on the dedicated capacity intake rubric, and what two follow-up dependencies were noted for the next steps work?",
+      "expected_doc_ids": [
+        "dsid_cf4696a68a924cc3aaf48ba4a2c1fab1"
+      ],
+      "expected_sources": [
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_cf4696a68a924cc3aaf48ba4a2c1fab1",
+        "dsid_cf4696a68a924cc3aaf48ba4a2c1fab1",
+        "dsid_cf4696a68a924cc3aaf48ba4a2c1fab1",
+        "dsid_cf4696a68a924cc3aaf48ba4a2c1fab1",
+        "dsid_102ed349d23c4512a2e675f08c8d803e"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.8,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 186.73,
+        "search_ms": 15.69,
+        "retrieval_ms": 202.41,
+        "rerank_ms": 240.07,
+        "generate_ms": 0.0,
+        "total_ms": 442.49
+      }
+    },
+    {
+      "question_id": "qst_0334",
+      "question_type": "intra_document_reasoning",
+      "question": "Why were SSE streaming connections getting cleanly closed after about 60 seconds only when going through the edge proxy, and what heartbeat change was implemented to mitigate it?",
+      "expected_doc_ids": [
+        "dsid_98525cb72fd948ef9797c6d35b504b9d"
+      ],
+      "expected_sources": [
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_98525cb72fd948ef9797c6d35b504b9d",
+        "dsid_fece3007363a475ba7fa483f995473fd",
+        "dsid_fece3007363a475ba7fa483f995473fd",
+        "dsid_98525cb72fd948ef9797c6d35b504b9d",
+        "dsid_fece3007363a475ba7fa483f995473fd"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 163.65,
+        "search_ms": 11.05,
+        "retrieval_ms": 174.71,
+        "rerank_ms": 251.12,
+        "generate_ms": 0.0,
+        "total_ms": 425.83
+      }
+    },
+    {
+      "question_id": "qst_0335",
+      "question_type": "intra_document_reasoning",
+      "question": "For the StellarNow executive briefing to align on the mutual action plan, who is the customer executive sponsor and what time window was ultimately confirmed for the meeting?",
+      "expected_doc_ids": [
+        "dsid_29fbaa51102242e5a1efe670e7214591"
+      ],
+      "expected_sources": [
+        "gmail"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_29fbaa51102242e5a1efe670e7214591",
+        "dsid_29fbaa51102242e5a1efe670e7214591",
+        "dsid_29fbaa51102242e5a1efe670e7214591",
+        "dsid_29fbaa51102242e5a1efe670e7214591",
+        "dsid_29fbaa51102242e5a1efe670e7214591"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 218.27,
+        "search_ms": 13.57,
+        "retrieval_ms": 231.84,
+        "rerank_ms": 264.63,
+        "generate_ms": 0.0,
+        "total_ms": 496.47
+      }
+    },
+    {
+      "question_id": "qst_0338",
+      "question_type": "intra_document_reasoning",
+      "question": "Who owns the mixed-priority cgroup and soft-quota playbook for multi-tenant inference, and what is the best email or Slack channel to contact for rollout coordination?",
+      "expected_doc_ids": [
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba",
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba",
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba",
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba",
+        "dsid_06682ba9559b4b2192ffe6dee7a7abba"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 205.48,
+        "search_ms": 8.94,
+        "retrieval_ms": 214.42,
+        "rerank_ms": 1750.08,
+        "generate_ms": 0.0,
+        "total_ms": 1964.5
+      }
+    },
+    {
+      "question_id": "qst_0342",
+      "question_type": "project_related",
+      "question": "Our Key Management Standard says we must not cache plaintext DEKs, but ADR-007 allows a short-lived in-memory DEK cache. What is the actual policy we should follow, and how should we describe DEK caching and KMS outage behavior in customer-facing rotation materials?",
+      "expected_doc_ids": [
+        "dsid_d64b62cc422c45108871fb097066e6f8",
+        "dsid_610d2c74a60441e886fcc39e351a4176",
+        "dsid_86b915e7a2a3492c82224174383cd9f9",
+        "dsid_377cdf4e378f40bebd7196e3a0ff1c38"
+      ],
+      "expected_sources": [
+        "confluence",
+        "gmail"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_86b915e7a2a3492c82224174383cd9f9",
+        "dsid_86b915e7a2a3492c82224174383cd9f9",
+        "dsid_377cdf4e378f40bebd7196e3a0ff1c38",
+        "dsid_d64b62cc422c45108871fb097066e6f8",
+        "dsid_d64b62cc422c45108871fb097066e6f8"
+      ],
+      "context_recall": 0.75,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 245.16,
+        "search_ms": 13.02,
+        "retrieval_ms": 258.18,
+        "rerank_ms": 222.16,
+        "generate_ms": 0.0,
+        "total_ms": 480.34
+      }
+    },
+    {
+      "question_id": "qst_0354",
+      "question_type": "project_related",
+      "question": "How should we explain and remediate a case where a customers invoice token total is higher than their Usage API export because streaming retries were double-counted, and what approvals are required before issuing a credit or changing the ledger?",
+      "expected_doc_ids": [
+        "dsid_37befab212ae4ed9be7ebe612d942658",
+        "dsid_602422b841b94f5c8089555015df0ed8",
+        "dsid_d04dea2d736445c3af6934b900a12ef9",
+        "dsid_c52c609c0cdf4211a7e8c57bb1da72e4",
+        "dsid_dc8da53aae4c4a81be13ae8e519cd42d",
+        "dsid_4587f467ecf646b7926dbd6b886f9f23",
+        "dsid_38e7aac0d2ed4545b7a92c2c441825a1",
+        "dsid_2f1f0358b85148f19d38f619891bfb15"
+      ],
+      "expected_sources": [
+        "confluence",
+        "github",
+        "google_drive",
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_d04dea2d736445c3af6934b900a12ef9",
+        "dsid_d04dea2d736445c3af6934b900a12ef9",
+        "dsid_d04dea2d736445c3af6934b900a12ef9",
+        "dsid_d04dea2d736445c3af6934b900a12ef9",
+        "dsid_2f1f0358b85148f19d38f619891bfb15"
+      ],
+      "context_recall": 0.25,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 172.02,
+        "search_ms": 7.73,
+        "retrieval_ms": 179.74,
+        "rerank_ms": 263.91,
+        "generate_ms": 0.0,
+        "total_ms": 443.65
+      }
+    },
+    {
+      "question_id": "qst_0364",
+      "question_type": "project_related",
+      "question": "What audit event names and required fields should we emit for an Optimization Config rollback, and what should we check if the rollback succeeds in Console but never shows up in the customers SIEM export?",
+      "expected_doc_ids": [
+        "dsid_5147667611a54584aa272d1469d8f6a7",
+        "dsid_23c10bc09bb345d987d7464224247263",
+        "dsid_5efc026a36144721a82af3dfb2dcdea8"
+      ],
+      "expected_sources": [
+        "confluence",
+        "google_drive",
+        "jira"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_5147667611a54584aa272d1469d8f6a7",
+        "dsid_5147667611a54584aa272d1469d8f6a7",
+        "dsid_5147667611a54584aa272d1469d8f6a7",
+        "dsid_5147667611a54584aa272d1469d8f6a7",
+        "dsid_5efc026a36144721a82af3dfb2dcdea8"
+      ],
+      "context_recall": 0.6667,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 170.6,
+        "search_ms": 12.22,
+        "retrieval_ms": 182.82,
+        "rerank_ms": 223.09,
+        "generate_ms": 0.0,
+        "total_ms": 405.91
+      }
+    },
+    {
+      "question_id": "qst_0367",
+      "question_type": "project_related",
+      "question": "For an enterprise ticket like SUP-1842 where streaming disconnects happen in us-east, when should we escalate from a Support bridge to a formal incident and post a status page update, and what customer update cadence and credits wording should we use?",
+      "expected_doc_ids": [
+        "dsid_b632b2d6f86f41c6820e52ae56549a35",
+        "dsid_2dc6ac1e1db14588913165002c062961",
+        "dsid_0b129c86cc6240b088a137d6634eef25",
+        "dsid_85ade33e53334639be778b9c7aabe637",
+        "dsid_d11b935761d94f10911c358aba04f4df",
+        "dsid_8d97d64cfcb14cd3b13589b86b0a0c02",
+        "dsid_51895b7e9f2942898291b66b72886b15",
+        "dsid_b64f6bb160574675932dacbbfaa59965",
+        "dsid_d8f3577836ad4646a404dc043115156d"
+      ],
+      "expected_sources": [
+        "confluence",
+        "gmail",
+        "jira",
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_d11b935761d94f10911c358aba04f4df",
+        "dsid_51895b7e9f2942898291b66b72886b15",
+        "dsid_d11b935761d94f10911c358aba04f4df",
+        "dsid_51895b7e9f2942898291b66b72886b15",
+        "dsid_51895b7e9f2942898291b66b72886b15"
+      ],
+      "context_recall": 0.2222,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 193.6,
+        "search_ms": 9.87,
+        "retrieval_ms": 203.46,
+        "rerank_ms": 229.01,
+        "generate_ms": 0.0,
+        "total_ms": 432.47
+      }
+    },
+    {
+      "question_id": "qst_0381",
+      "question_type": "constrained",
+      "question": "In the planned controlled failover game day on 2026-01-15 (Hosted API us-east → eu-west), what caused the routing automation to oscillate (flip/rollback), and what follow-up ticket and target ship date were created to fix the streaming disconnect/reconnect behavior clients saw during cross-region redirects?",
+      "expected_doc_ids": [
+        "dsid_d844cc30147b49c69ea5275b4993b571",
+        "dsid_865449ae95b044768f33773263bfeaad"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_865449ae95b044768f33773263bfeaad",
+        "dsid_d844cc30147b49c69ea5275b4993b571",
+        "dsid_730a6d02f1c34f8c80052b35dc739d63",
+        "dsid_730a6d02f1c34f8c80052b35dc739d63",
+        "dsid_730a6d02f1c34f8c80052b35dc739d63"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.4,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 174.27,
+        "search_ms": 7.46,
+        "retrieval_ms": 181.73,
+        "rerank_ms": 275.63,
+        "generate_ms": 0.0,
+        "total_ms": 457.36
+      }
+    },
+    {
+      "question_id": "qst_0394",
+      "question_type": "constrained",
+      "question": "For Incident Bot v2, when responders use break-glass during a Sev0/Sev1 incident to view tenant-scoped config diffs or run privileged telemetry queries, which audit events must be emitted and how long are those audit events retained (SIEM vs immutable archive)? Also, what baseline vs break-glass permission scopes does the bot use for these reads?",
+      "expected_doc_ids": [
+        "dsid_9a5968363fce4f79af38d7702465a121",
+        "dsid_7c08ef109c804c0bb165184b7d78b18c"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_9a5968363fce4f79af38d7702465a121",
+        "dsid_9a5968363fce4f79af38d7702465a121",
+        "dsid_7c08ef109c804c0bb165184b7d78b18c",
+        "dsid_7c08ef109c804c0bb165184b7d78b18c",
+        "dsid_9a5968363fce4f79af38d7702465a121"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 200.42,
+        "search_ms": 15.01,
+        "retrieval_ms": 215.43,
+        "rerank_ms": 205.76,
+        "generate_ms": 0.0,
+        "total_ms": 421.19
+      }
+    },
+    {
+      "question_id": "qst_0403",
+      "question_type": "constrained",
+      "question": "In the March 2026 fix for Hosted API issues where SSE streams were truncated/partial behind corporate proxies (e.g., NGINX/Envoy idle timeouts), what resume identifier format did we choose for Last-Event-ID-style reconnects, and per our 2026 partial-result checkpointing/resume standard what are the default checkpoint emission cadence and checkpoint TTL?",
+      "expected_doc_ids": [
+        "dsid_a98ada14af2142a7a46266584d05c846",
+        "dsid_91d7f359508c4476a6f717ea2b33aecc"
+      ],
+      "expected_sources": [
+        "confluence",
+        "linear"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_a98ada14af2142a7a46266584d05c846",
+        "dsid_a98ada14af2142a7a46266584d05c846",
+        "dsid_a98ada14af2142a7a46266584d05c846",
+        "dsid_91d7f359508c4476a6f717ea2b33aecc",
+        "dsid_91d7f359508c4476a6f717ea2b33aecc"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 192.65,
+        "search_ms": 7.21,
+        "retrieval_ms": 199.86,
+        "rerank_ms": 262.8,
+        "generate_ms": 0.0,
+        "total_ms": 462.66
+      }
+    },
+    {
+      "question_id": "qst_0418",
+      "question_type": "conflicting_info",
+      "question": "In the SLO→customer impact classifier, what score ranges map to Tiers 1-4 in v2, and what were the previous thresholds?",
+      "expected_doc_ids": [
+        "dsid_981f4a0281054f9aaaec7887156eebc4",
+        "dsid_b837e1140d1a4c3d8efd2f42d9b6a799"
+      ],
+      "expected_sources": [
+        "confluence",
+        "github"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_b837e1140d1a4c3d8efd2f42d9b6a799",
+        "dsid_981f4a0281054f9aaaec7887156eebc4",
+        "dsid_b837e1140d1a4c3d8efd2f42d9b6a799",
+        "dsid_981f4a0281054f9aaaec7887156eebc4",
+        "dsid_b837e1140d1a4c3d8efd2f42d9b6a799"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 212.5,
+        "search_ms": 14.06,
+        "retrieval_ms": 226.56,
+        "rerank_ms": 236.37,
+        "generate_ms": 0.0,
+        "total_ms": 462.92
+      }
+    },
+    {
+      "question_id": "qst_0421",
+      "question_type": "conflicting_info",
+      "question": "Default TTL for the cross-account GPU warm-pool handoff handshake token?",
+      "expected_doc_ids": [
+        "dsid_b8ab9778e36543159da49dba3ad9c76d",
+        "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7",
+        "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7",
+        "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7",
+        "dsid_b8ab9778e36543159da49dba3ad9c76d",
+        "dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 176.87,
+        "search_ms": 14.53,
+        "retrieval_ms": 191.4,
+        "rerank_ms": 288.21,
+        "generate_ms": 0.0,
+        "total_ms": 479.61
+      }
+    },
+    {
+      "question_id": "qst_0437",
+      "question_type": "completeness",
+      "question": "Across all incident postmortems, which Redwood team was assigned the most follow-up action items?",
+      "expected_doc_ids": [
+        "dsid_15a9d93cc59c4241a97a7e72f749a216",
+        "dsid_0e0ac7276c864c63a02586fa07ae85e1",
+        "dsid_c0c93abadf4c438189e23cb45256c6e9",
+        "dsid_ac94dcaf2e1e4674b2351a8b4177db9e",
+        "dsid_98943148c00b42db859ec2d84649fe04",
+        "dsid_ed145ed8c9234a6681359188e2f43345",
+        "dsid_bd7caad8adb2405eaa7ad78c4ffb59d7",
+        "dsid_d373a0708d4144d684e495c52c16448a",
+        "dsid_ec406aef8d0342c78ae27025670daedf"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_d373a0708d4144d684e495c52c16448a",
+        "dsid_ec406aef8d0342c78ae27025670daedf",
+        "dsid_c0c93abadf4c438189e23cb45256c6e9",
+        "dsid_aedd153dace64e9ab3176463d8315bb7",
+        "dsid_72729375e1eb401785ec12be9172aaac"
+      ],
+      "context_recall": 0.3333,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 203.24,
+        "search_ms": 7.47,
+        "retrieval_ms": 210.71,
+        "rerank_ms": 228.89,
+        "generate_ms": 0.0,
+        "total_ms": 439.6
+      }
+    },
+    {
+      "question_id": "qst_0445",
+      "question_type": "completeness",
+      "question": "\"What is the complete required content of a production rollout plan for introducing a new LLM model version on Redwood Inference (hosted, dedicated, and private), including required metrics/thresholds, approvals, rollback/fallback rules, and customer-facing communications?\"",
+      "expected_doc_ids": [
+        "dsid_2b7848a8491749f8b9b9a8c13f78445f",
+        "dsid_cb0d800639e84d68ae035596c7f6f1f8",
+        "dsid_a54a2f8553804d34986f42a49907b9d0",
+        "dsid_e82eadf0700f4e6db8eecc460c4cac44",
+        "dsid_32c5e7ca0e2e4eadac78b01a35cfed7a",
+        "dsid_04e98bd61eac4ec89e3fc13c38de1b8e",
+        "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+        "dsid_2dab968306594149a14ef27b2a1641d1"
+      ],
+      "expected_sources": [
+        "confluence"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_2b7848a8491749f8b9b9a8c13f78445f",
+        "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+        "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c",
+        "dsid_8d46ff7977e24110aa721f1324a5165d",
+        "dsid_16fdeb278bb04dae84e5154d3383c334"
+      ],
+      "context_recall": 0.25,
+      "context_precision": 0.6,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 177.86,
+        "search_ms": 9.71,
+        "retrieval_ms": 187.57,
+        "rerank_ms": 265.09,
+        "generate_ms": 0.0,
+        "total_ms": 452.65
+      }
+    },
+    {
+      "question_id": "qst_0461",
+      "question_type": "miscellaneous",
+      "question": "What is the proposed weekly cleanup schedule and routine for tidying the engineering kitchen fridge so old opened items get discarded?",
+      "expected_doc_ids": [
+        "dsid_22b0987227cd4fdb94d67e5a62bbde40"
+      ],
+      "expected_sources": [
+        "google_drive"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_22b0987227cd4fdb94d67e5a62bbde40",
+        "dsid_22b0987227cd4fdb94d67e5a62bbde40",
+        "dsid_52346dec5b2748a5aabff8668026e8f8",
+        "dsid_22b0987227cd4fdb94d67e5a62bbde40",
+        "dsid_22b0987227cd4fdb94d67e5a62bbde40"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.8,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 211.6,
+        "search_ms": 12.7,
+        "retrieval_ms": 224.3,
+        "rerank_ms": 210.33,
+        "generate_ms": 0.0,
+        "total_ms": 434.64
+      }
+    },
+    {
+      "question_id": "qst_0466",
+      "question_type": "miscellaneous",
+      "question": "Who volunteered to be the captain for the office summer softball team and help organize practices?",
+      "expected_doc_ids": [
+        "dsid_70fffe7de6d545bcbbc47b448b17164d"
+      ],
+      "expected_sources": [
+        "slack"
+      ],
+      "retrieved_doc_ids": [
+        "dsid_70fffe7de6d545bcbbc47b448b17164d",
+        "dsid_bb6f267d73a64a1b947a524dd602daa0",
+        "dsid_bb6f267d73a64a1b947a524dd602daa0",
+        "dsid_8cf10421671e4450acc4f796dd3007b8",
+        "dsid_52346dec5b2748a5aabff8668026e8f8"
+      ],
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 162.73,
+        "search_ms": 8.19,
+        "retrieval_ms": 170.92,
+        "rerank_ms": 226.36,
+        "generate_ms": 0.0,
+        "total_ms": 397.28
+      }
+    },
+    {
+      "question_id": "qst_0474",
+      "question_type": "high_level",
+      "question": "Which serving-runtime optimizations are explicitly called out as part of Redwood's inference engine design?",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "retrieved_doc_ids": [
+        "dsid_87a72500a6914c1a967e78c6ae865b84",
+        "dsid_188dae5b7a84499ab93b72e256b3b91d",
+        "dsid_3986d90d7a5348048d989c17fe8dfd83",
+        "dsid_85dbb5be89b14ddd81f9d1eca7377cb9",
+        "dsid_fdfbabba6a98492f8cd901d5f3e101f4"
+      ],
+      "context_recall": null,
+      "context_precision": null,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 179.73,
+        "search_ms": 10.34,
+        "retrieval_ms": 190.07,
+        "rerank_ms": 225.22,
+        "generate_ms": 0.0,
+        "total_ms": 415.28
+      }
+    },
+    {
+      "question_id": "qst_0483",
+      "question_type": "info_not_found",
+      "question": "For the admin activity chronicle's daily Merkle-root anchoring, which public blockchain network do we anchor to and what smart contract address is used, and how should an auditor verify the anchor end-to-end?",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "retrieved_doc_ids": [
+        "dsid_fede36a7f2074d7182a1c1cbd393fe2d",
+        "dsid_5bf97fc12cb54bdfa0f1c452bd700edb",
+        "dsid_5bf97fc12cb54bdfa0f1c452bd700edb",
+        "dsid_5bf97fc12cb54bdfa0f1c452bd700edb",
+        "dsid_5bf97fc12cb54bdfa0f1c452bd700edb"
+      ],
+      "context_recall": null,
+      "context_precision": null,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 197.18,
+        "search_ms": 17.11,
+        "retrieval_ms": 214.29,
+        "rerank_ms": 379.32,
+        "generate_ms": 0.0,
+        "total_ms": 593.62
+      }
+    },
+    {
+      "question_id": "qst_0490",
+      "question_type": "info_not_found",
+      "question": "For enterprise private deployments, what numeric BGP community value(s) correspond to the \"redwood-shield\" policy, and what are the standard MED/local-preference values we set when failing over from Direct Connect/Interconnect to the VPN during an interconnect flap?",
+      "expected_doc_ids": [],
+      "expected_sources": [],
+      "retrieved_doc_ids": [
+        "dsid_eb4ad6082bc5417180701ab6ca412495",
+        "dsid_a07c9545aad04538877d041a649400d9",
+        "dsid_eb4ad6082bc5417180701ab6ca412495",
+        "dsid_ef06b05feff6403da25bb317fc3978aa",
+        "dsid_eb4ad6082bc5417180701ab6ca412495"
+      ],
+      "context_recall": null,
+      "context_precision": null,
+      "judge": null,
+      "fact_coverage": null,
+      "latency": {
+        "embed_ms": 195.12,
+        "search_ms": 8.99,
+        "retrieval_ms": 204.11,
+        "rerank_ms": 253.3,
+        "generate_ms": 0.0,
+        "total_ms": 457.41
+      }
+    }
+  ]
+}

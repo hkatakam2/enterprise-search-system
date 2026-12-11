@@ -1,0 +1,338 @@
+{
+  "num_questions": 50,
+  "num_points": 15741,
+  "dense_ram_mb": {
+    "768d_fp32": 46.12,
+    "256d_fp32": 15.37,
+    "768d_int8": 11.53
+  },
+  "retrieval_modes": [
+    {
+      "label": "Dense-only (768d)",
+      "collection": "enterprise_search_slice3",
+      "mode": "dense",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 6.44,
+        "p50": 6.32,
+        "p95": 7.33,
+        "p99": 9.49
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Sparse-only (BM25 IDF)",
+      "collection": "enterprise_search_slice3",
+      "mode": "sparse",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.8301,
+      "context_precision": 0.5745,
+      "search_ms": {
+        "mean": 2.36,
+        "p50": 2.25,
+        "p95": 2.95,
+        "p99": 3.15
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid (RRF)",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.87,
+      "context_precision": 0.5872,
+      "search_ms": {
+        "mean": 7.03,
+        "p50": 6.79,
+        "p95": 8.3,
+        "p99": 10.45
+      },
+      "filter_violations": 0
+    }
+  ],
+  "hnsw_ef_sweep": [
+    {
+      "label": "Dense (ef=32)",
+      "collection": "enterprise_search_slice3",
+      "mode": "dense",
+      "hnsw_ef": 32,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 7.03,
+        "p50": 6.92,
+        "p95": 9.23,
+        "p99": 10.26
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid (ef=32)",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": 32,
+      "source_types": null,
+      "context_recall": 0.87,
+      "context_precision": 0.5787,
+      "search_ms": {
+        "mean": 7.88,
+        "p50": 7.88,
+        "p95": 9.33,
+        "p99": 9.52
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Dense (ef=128)",
+      "collection": "enterprise_search_slice3",
+      "mode": "dense",
+      "hnsw_ef": 128,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 8.01,
+        "p50": 7.57,
+        "p95": 11.91,
+        "p99": 14.54
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid (ef=128)",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": 128,
+      "source_types": null,
+      "context_recall": 0.8726,
+      "context_precision": 0.583,
+      "search_ms": {
+        "mean": 7.52,
+        "p50": 7.33,
+        "p95": 9.29,
+        "p99": 9.54
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Dense (ef=256)",
+      "collection": "enterprise_search_slice3",
+      "mode": "dense",
+      "hnsw_ef": 256,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 6.39,
+        "p50": 6.32,
+        "p95": 7.03,
+        "p99": 7.51
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid (ef=256)",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": 256,
+      "source_types": null,
+      "context_recall": 0.87,
+      "context_precision": 0.583,
+      "search_ms": {
+        "mean": 7.08,
+        "p50": 6.94,
+        "p95": 8.05,
+        "p99": 8.85
+      },
+      "filter_violations": 0
+    }
+  ],
+  "tuning_comparison": [
+    {
+      "label": "Dense-only (768d)",
+      "collection": "enterprise_search_slice3",
+      "mode": "dense",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 6.44,
+        "p50": 6.32,
+        "p95": 7.33,
+        "p99": 9.49
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid (RRF)",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.87,
+      "context_precision": 0.5872,
+      "search_ms": {
+        "mean": 7.03,
+        "p50": 6.79,
+        "p95": 8.3,
+        "p99": 10.45
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Matryoshka 256d (Dense)",
+      "collection": "enterprise_search_slice3_dim256",
+      "mode": "dense",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.7606,
+      "context_precision": 0.4468,
+      "search_ms": {
+        "mean": 4.02,
+        "p50": 3.9,
+        "p95": 4.72,
+        "p99": 5.97
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Matryoshka 256d (Hybrid)",
+      "collection": "enterprise_search_slice3_dim256",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.8797,
+      "context_precision": 0.5617,
+      "search_ms": {
+        "mean": 5.65,
+        "p50": 5.04,
+        "p95": 9.66,
+        "p99": 12.25
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Scalar int8 (Dense)",
+      "collection": "enterprise_search_slice3_int8",
+      "mode": "dense",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.7979,
+      "context_precision": 0.4809,
+      "search_ms": {
+        "mean": 6.91,
+        "p50": 6.62,
+        "p95": 9.19,
+        "p99": 11.32
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Scalar int8 (Hybrid)",
+      "collection": "enterprise_search_slice3_int8",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": null,
+      "context_recall": 0.87,
+      "context_precision": 0.583,
+      "search_ms": {
+        "mean": 7.1,
+        "p50": 6.79,
+        "p95": 8.58,
+        "p99": 11.15
+      },
+      "filter_violations": 0
+    }
+  ],
+  "payload_filters": [
+    {
+      "label": "Hybrid filter=['jira']",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": [
+        "jira"
+      ],
+      "context_recall": 0.1212,
+      "context_precision": 0.1149,
+      "search_ms": {
+        "mean": 4.55,
+        "p50": 4.35,
+        "p95": 5.88,
+        "p99": 8.12
+      },
+      "filter_violations": 0
+    },
+    {
+      "label": "Hybrid filter=['slack','gmail']",
+      "collection": "enterprise_search_slice3",
+      "mode": "hybrid",
+      "hnsw_ef": null,
+      "source_types": [
+        "slack",
+        "gmail"
+      ],
+      "context_recall": 0.2015,
+      "context_precision": 0.1574,
+      "search_ms": {
+        "mean": 4.34,
+        "p50": 4.27,
+        "p95": 4.92,
+        "p99": 5.32
+      },
+      "filter_violations": 0
+    }
+  ],
+  "hybrid_wins_over_dense": [
+    {
+      "question_id": "qst_0142",
+      "question": "What uptime and latency service level targets are stated for the hosted versus reserved/dedicated LLM inference offering in the SaaS go-to-market brief?",
+      "dense_recall": 0.0,
+      "hybrid_recall": 1.0
+    },
+    {
+      "question_id": "qst_0183",
+      "question": "What are the specific gate thresholds used to automatically decide whether a compressed model variant is allowed, canaried, or blocked, including the limits for chat similarity drop, code pass rate change, retrieval embedding quality, and acceptable latency and cost changes?",
+      "dense_recall": 0.0,
+      "hybrid_recall": 1.0
+    },
+    {
+      "question_id": "qst_0293",
+      "question": "How does the temporary cross team sandbox get automatically shut down, including the default lifetime and the advance warning sent to the owners before everything is archived?",
+      "dense_recall": 0.0,
+      "hybrid_recall": 1.0
+    },
+    {
+      "question_id": "qst_0367",
+      "question": "For an enterprise ticket like SUP-1842 where streaming disconnects happen in us-east, when should we escalate from a Support bridge to a formal incident and post a status page update, and what customer update cadence and credits wording should we use?",
+      "dense_recall": 0.3333,
+      "hybrid_recall": 0.4444
+    },
+    {
+      "question_id": "qst_0403",
+      "question": "In the March 2026 fix for Hosted API issues where SSE streams were truncated/partial behind corporate proxies (e.g., NGINX/Envoy idle timeouts), what resume identifier format did we choose for Last-Event-ID-style reconnects, and per our 2026 partial-result checkpointing/resume standard what are the default checkpoint emission cadence and checkpoint TTL?",
+      "dense_recall": 0.5,
+      "hybrid_recall": 1.0
+    },
+    {
+      "question_id": "qst_0437",
+      "question": "Across all incident postmortems, which Redwood team was assigned the most follow-up action items?",
+      "dense_recall": 0.0,
+      "hybrid_recall": 0.1111
+    },
+    {
+      "question_id": "qst_0445",
+      "question": "\"What is the complete required content of a production rollout plan for introducing a new LLM model version on Redwood Inference (hosted, dedicated, and private), including required metrics/thresholds, approvals, rollback/fallback rules, and customer-facing communications?\"",
+      "dense_recall": 0.0,
+      "hybrid_recall": 0.25
+    }
+  ]
+}
