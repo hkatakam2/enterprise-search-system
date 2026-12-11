@@ -1,0 +1,115 @@
+{
+    "question": "What are the exact Azure Marketplace metering dimension names and units we use for Hosted API (input tokens, output tokens, embeddings, rerank), and what rounding/aggregation policy do we apply when reporting usage to Azure?",
+    "answer": "I cannot answer this question because the provided context does not contain information about Azure Marketplace metering dimension names, units, or Azure usage reporting policies. The available documentation only covers GCP Marketplace billing dimensions and internal billing meter specifications.",
+    "citations": [],
+    "abstained": true,
+    "abstention_reason": "The provided context only describes GCP Marketplace SKU and billing dimensions and internal billing meters, with no mention of Azure Marketplace dimensions, units, or reporting policies.",
+    "verification": {
+        "is_valid": true,
+        "attempts": 1,
+        "retried": false,
+        "violations": [],
+        "invalid_chunk_nums": [],
+        "fallback_abstained": false
+    },
+    "retrieved_chunks": [
+        {
+            "doc_id": "dsid_438e745853924b8cb66fd71ec1c6ad2e",
+            "chunk_index": 7,
+            "source_type": "confluence",
+            "title": "GCP Marketplace: SKU & Billing Dimensions (v2)",
+            "text": "[CONFLUENCE | GCP Marketplace: SKU & Billing Dimensions (v2) | Section: Hosted API (usage-based) dimensions]\n| GCP dimension | Unit | What it covers | Redwood internal meter | Rounding/aggregation |\n|---|---:|---|---|---|\n| hosted_input_tokens_1k | 1 = 1,000 input tokens | Prompt/input tokens for chat/text generation, including system + developer messages | tokens_in | Aggregate hourly; round up to nearest 1K per hour per org+entitlement |\n| hosted_output_tokens_1k | 1 = 1,000 output tokens | Completion/output tokens for chat/text generation (including streaming) | tokens_out | Aggregate hourly; round up to nearest 1K per hour per org+entitlement |\n| hosted_embeddings_1k_tokens | 1 = 1,000 tokens embedded | Tokens processed by embedding endpoints (input text tokens) | embedding_tokens | Aggregate hourly; round up to nearest 1K per hour per org+entitlement |\n| hosted_rerank_1k_items | 1 = 1,000 items reranked | Number of documents/items evaluated by rerank endpoints | rerank_items | Aggregate hourly; round up to nearest 1K per hour per org+entitlement |\n\nHosted notes:\n- \u201cTokens\u201d are counted using the serving model\u2019s tokenizer, consistent with Redwood API usage analytics.\n- For multi-part requests (tool calls, structured output), token counting follows the same accounting as existing Redwood hosted billing.\n- If a request fails before inference begins (e.g., auth/validation), no usage is reported.\n- If inference begins and fails mid-stream, usage is based on tokens actually generated and delivered (best effort); partial tokens are included.",
+            "score": 0.8671372532844543,
+            "retrieval_score": 1.0,
+            "rerank_score": 0.8671372532844543,
+            "section": "Hosted API (usage-based) dimensions",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "Hosted API (usage-based) dimensions"
+            }
+        },
+        {
+            "doc_id": "dsid_37befab212ae4ed9be7ebe612d942658",
+            "chunk_index": 8,
+            "source_type": "confluence",
+            "title": "Billing Meter Spec \u2014 Hosted API Tokens & Requests",
+            "text": "[CONFLUENCE | Billing Meter Spec \u2014 Hosted API Tokens & Requests | Section: 5.1 Meter names and units]\n| Meter | Field name (internal) | Unit | Notes |\n|---|---|---|---|\n| Requests | request_count | count | Counted when request is billable per \u00a76 |\n| Prompt tokens | prompt_tokens | tokens | Integer tokens for serialized input |\n| Completion tokens | completion_tokens | tokens | Integer tokens generated |\n| Raw tokens | raw_tokens | tokens | prompt_tokens + completion_tokens |\n| Billed tokens | billed_tokens | tokens | Primary pricing unit for Hosted API generation |",
+            "score": 0.7244225740432739,
+            "retrieval_score": 0.39583334,
+            "rerank_score": 0.7244225740432739,
+            "section": "5.1 Meter names and units",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "5.1 Meter names and units"
+            }
+        },
+        {
+            "doc_id": "dsid_438e745853924b8cb66fd71ec1c6ad2e",
+            "chunk_index": 14,
+            "source_type": "confluence",
+            "title": "GCP Marketplace: SKU & Billing Dimensions (v2)",
+            "text": "[CONFLUENCE | GCP Marketplace: SKU & Billing Dimensions (v2) | Section: Hosted: chat/text generation]\n- Compute tokens_in and tokens_out per request.\n- Attribute usage to the request\u2019s billing org.\n- Resolve org \u2192 active gcp_entitlement_id.\n- Aggregate into hourly buckets:\n  - hosted_input_tokens_1k = ceil(sum(tokens_in) / 1000)\n  - hosted_output_tokens_1k = ceil(sum(tokens_out) / 1000)\n\nRationale: rounding at the hourly bucket (not per request) reduces rounding error while keeping volume low.",
+            "score": 0.7190093994140625,
+            "retrieval_score": 0.3611111,
+            "rerank_score": 0.7190093994140625,
+            "section": "Hosted: chat/text generation",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "Hosted: chat/text generation"
+            }
+        },
+        {
+            "doc_id": "dsid_438e745853924b8cb66fd71ec1c6ad2e",
+            "chunk_index": 9,
+            "source_type": "confluence",
+            "title": "GCP Marketplace: SKU & Billing Dimensions (v2)",
+            "text": "[CONFLUENCE | GCP Marketplace: SKU & Billing Dimensions (v2) | Section: Private (subscription) dimensions]\nPrivate is typically billed as a platform subscription (license + support). Some enterprise customers prefer \u201c$0 usage reporting\u201d for auditability; if used, those dimensions must remain non-billable and clearly documented.\n\n| GCP dimension | Unit | What it covers | Redwood internal meter | Rounding/aggregation |\n|---|---:|---|---|---|\n| private_platform_month | 1 = 1 month | Private control plane subscription (VPC/on-prem package as scoped) | private_platform_months | Charged via marketplace subscription |\n| private_compliance_pack_month | 1 = 1 month | Compliance add-on (controls, evidence access, audit log integrations, retention options) | compliance_pack_months | Charged via marketplace subscription |\n| private_observability_retention_month | 1 = 1 month | Extended observability retention add-on | observability_retention_months | Charged via marketplace subscription |\n\nPrivate notes:\n- Any \u201cusage\u201d within Private (tokens, embeddings) is governed by the customer\u2019s own infra capacity; we do not bill per token for Private unless explicitly structured as a hybrid offer.",
+            "score": 0.7168736457824707,
+            "retrieval_score": 0.33333334,
+            "rerank_score": 0.7168736457824707,
+            "section": "Private (subscription) dimensions",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "Private (subscription) dimensions"
+            }
+        },
+        {
+            "doc_id": "dsid_438e745853924b8cb66fd71ec1c6ad2e",
+            "chunk_index": 15,
+            "source_type": "confluence",
+            "title": "GCP Marketplace: SKU & Billing Dimensions (v2)",
+            "text": "[CONFLUENCE | GCP Marketplace: SKU & Billing Dimensions (v2) | Section: Hosted: embeddings]\n- Use embedding_tokens (tokenizer-consistent token count).\n- Aggregate hourly:\n  - hosted_embeddings_1k_tokens = ceil(sum(embedding_tokens) / 1000)",
+            "score": 0.6942409873008728,
+            "retrieval_score": 0.2,
+            "rerank_score": 0.6942409873008728,
+            "section": "Hosted: embeddings",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "Hosted: embeddings"
+            }
+        }
+    ],
+    "latency": {
+        "embed_ms": 157.58,
+        "search_ms": 9.38,
+        "retrieval_ms": 166.96,
+        "rerank_ms": 282.31,
+        "generate_ms": 3101.58,
+        "verify_ms": 0.02,
+        "total_ms": 3567.15
+    },
+    "retrieval_mode": "hybrid",
+    "source_types": null,
+    "rerank_enabled": true,
+    "rerank_candidates": 30
+}

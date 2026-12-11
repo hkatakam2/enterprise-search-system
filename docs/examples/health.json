@@ -1,0 +1,11 @@
+{
+    "status": "ok",
+    "qdrant_collection": "enterprise_search_slice3",
+    "indexed_chunks": 15741,
+    "retrieval_mode": "hybrid",
+    "has_sparse_vectors": true,
+    "rerank_enabled": true,
+    "bedrock_rerank_model": "cohere.rerank-v3-5:0",
+    "rerank_candidates": 30,
+    "citation_max_retries": 1
+}

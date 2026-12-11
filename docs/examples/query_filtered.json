@@ -1,0 +1,136 @@
+{
+    "question": "What are the default size limits for file uploads and total request size for the new multipart upload support on the OpenAI-compatible API endpoints?",
+    "answer": "For the new multipart/form-data support on the OpenAI-compatible API endpoints, the default limits are 10MiB per file (max_file_size) and 50MiB per total request (max_total_request_size) [1], [2].",
+    "citations": [
+        {
+            "chunk_num": 1,
+            "doc_id": "dsid_ae068ee4aa9640159427cd941bef0238",
+            "title": "add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs",
+            "source_type": "github",
+            "chunk_index": 3,
+            "snippet": "[GITHUB | add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs | Section: release_notes] Added multipart/form-data support on OpenAI",
+            "section": "release_notes"
+        },
+        {
+            "chunk_num": 2,
+            "doc_id": "dsid_ae068ee4aa9640159427cd941bef0238",
+            "title": "add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs",
+            "source_type": "github",
+            "chunk_index": 0,
+            "snippet": "[GITHUB | add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs | Section: description] Motivation: users integrating tool/function c",
+            "section": "description"
+        }
+    ],
+    "abstained": false,
+    "abstention_reason": null,
+    "verification": {
+        "is_valid": true,
+        "attempts": 1,
+        "retried": false,
+        "violations": [],
+        "invalid_chunk_nums": [],
+        "fallback_abstained": false
+    },
+    "retrieved_chunks": [
+        {
+            "doc_id": "dsid_ae068ee4aa9640159427cd941bef0238",
+            "chunk_index": 3,
+            "source_type": "github",
+            "title": "add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs",
+            "text": "[GITHUB | add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs | Section: release_notes]\nAdded multipart/form-data support on OpenAI-compat API paths with strict content-type validation and configurable per-file and per-request size limits. Default limits: 10MiB per file, 50MiB per request. Feature is behind a feature flag and can be enabled per-tenant. See docs/openai-compat/multipart.md for migration steps.",
+            "score": 0.927632749080658,
+            "retrieval_score": 0.8333334,
+            "rerank_score": 0.927632749080658,
+            "section": "release_notes",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "release_notes"
+            }
+        },
+        {
+            "doc_id": "dsid_ae068ee4aa9640159427cd941bef0238",
+            "chunk_index": 0,
+            "source_type": "github",
+            "title": "add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs",
+            "text": "[GITHUB | add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs | Section: description]\nMotivation: users integrating tool/function calling and file uploads via the OpenAI-compatibility endpoints were sending a wide variety of content-types and very large multipart requests which caused inconsistent runtime behavior, high memory pressure, and unexpected acceptance of unsupported payloads.\nThis PR introduces a focused, backwards-compatible implementation for multipart/form-data parsing on the OpenAI-compatibility path, strict Content-Type validation for tool/file inputs, and deterministic payload limits both per-file and per-request.\nSummary of changes: 1) Add a streaming-safe multipart parser that yields parts rather than buffering entire requests; 2) Validate Content-Type of each part (whitelist: text/*, image/*, application/json, application/octet-stream with explicit size checks); 3) Enforce configurable limits: max_file_size (default 10MiB), max_total_request_size (default 50MiB), max_parts_count (default 20).\nThese defaults are conservative and documented; they can be overridden at tenant or route level via API config.\n4) Hook validation into the OpenAI-compat layer so existing client integrations get predictable errors (400/413) with structured error bodies when inputs are rejected.\n5) Add detailed unit and integration tests and end-to-end tests for streaming uploads and for the dedicated Dedicated/Private ingress paths.\nBackwards compatibility notes: this does not change the non-multipart JSON body semantics.\nExisting users who relied on accepting arbitrary large file uploads should update their tenant config or use Redwood Dedicated with higher quotas.\nRollout plan: feature-flagged behind feature.enable_multipart_input (off by default); staged rollout to internal dogfood tenants, then gradual roll to 10%, 50%, 100% via config rollout.",
+            "score": 0.921421468257904,
+            "retrieval_score": 0.8333334,
+            "rerank_score": 0.921421468257904,
+            "section": "description",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "description"
+            }
+        },
+        {
+            "doc_id": "dsid_ae068ee4aa9640159427cd941bef0238",
+            "chunk_index": 1,
+            "source_type": "github",
+            "title": "add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs",
+            "text": "[GITHUB | add multipart/form-data handling, strict content-type validation, and payload limit enforcement for API tool/file inputs | Section: description]\nRollout plan: feature-flagged behind feature.enable_multipart_input (off by default); staged rollout to internal dogfood tenants, then gradual roll to 10%, 50%, 100% via config rollout.\nChecklist: - [x] Streaming-safe multipart parser implemented - [x] Content-Type whitelist + validation errors - [x] Per-file and per-request size enforcement + configurable defaults - [x] OpenAI-compat error mapping and structured error shapes - [x] Tests: unit, integration, e2e - [x] Docs: compatibility notes and config guide - [x] Telemetry: counters for rejected parts and throttled requests - [x] Migration & rollout plan included Testing notes: the multipart parser uses a small constant memory footprint for each active part and yields part metadata to the handler; large parts trigger a streaming drain with early termination (413 response) to avoid OOM.\nIntegration tests exercise combination of binary and text parts, wrong content-types, and boundary cases around the configured limits.\nTelemetry: added metrics api.multipart.rejected_content_type, api.multipart.rejected_size, api.multipart.accepted_parts and a hist for part sizes.\nImplementation details: - parser: runtime/multipart/stream_parser.py - validator: api/validation/multipart_validator.py - compat layer: api/openai_compat/input_adapter.py - config: config/defaults/multipart.yaml - docs: docs/openai-compat/multipart.md - tests: tests/unit/test_multipart_parser.py, tests/integration/test_openai_compat_multipart.py Error shape examples (structured output): when a part is rejected we return 413 with a JSON body {\"error\":{\"type\":\"request_too_large\",\"message\":\"part exceeds max_file_size\",\"meta\":{\"part_name\":\"file\",\"limit_bytes\":10485760}}} and 400 for unsupported content-types with type unsupported_media_type.\nObservability: trace spans added around parse->validate->route dispatch to help pinpoint latency regressions.\nRelated items: Linear ENG-2728 (multipart uploader stability), PM-146 (OpenAI compat feature parity).",
+            "score": 0.6821721196174622,
+            "retrieval_score": 0.5,
+            "rerank_score": 0.6821721196174622,
+            "section": "description",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "description"
+            }
+        },
+        {
+            "doc_id": "dsid_5c1e3a5f44c345ccb96e4159252eb660",
+            "chunk_index": 0,
+            "source_type": "github",
+            "title": "compat: strict media negotiation + per-file ingestion-rate-limits for tool attachments",
+            "text": "[GITHUB | compat: strict media negotiation + per-file ingestion-rate-limits for tool attachments | Section: description]\nContext: Our OpenAI-compat layer has had recurring issues when clients upload ambiguous or binary attachments without clear content-type or length headers. These cause parsing retries, confused streaming boundaries, and occasional function_call failures when tool runtimes receive corrupted payloads. This PR introduces two complementary protections: (1) deterministic media negotiation and normalization so the compat layer always annotates attachments with a canonical content-type + checksum; (2) per-file ingestion rate limits and adaptive chunk checks to prevent slow/bursty clients from overwhelming streaming parsers and downstream tool runtimes.\nWhat this changes (high level):\n- Compat layer now enforces an Accept/Content-Type negotiation step for incoming attachments. Preferred content-types for tool calls are application/json (pointer/meta), application/octet-stream (binary payloads), and multipart/form-data for multi-part uploads. Ambiguous cases (e.g. text/plain without charset for likely binary data) are rejected with a 400 and a clear error that lists accepted types.\n- Attachments without a declared content-type will trigger a lightweight sniff: if first 512 bytes look like UTF-8 JSON/text we label application/json or text/plain; otherwise we label application/octet-stream. Sniffing is deterministic and logged for audits.\n- Each file stream now carries an enforced per-file ingress rate limit (configurable per-customer and per-route). By default set to 4 MB/s for hosted API and 8 MB/s for Dedicated. Exceeding the rate returns a 429 with Retry-After and a hint header (X-File-Rate-Limit).\n- For streaming uploads we added a small windowing protocol: the compat proxy tolerates out-of-order chunk arrival within a 500ms reorder window, but rejects incremental chunks that lack proper boundary markers when rate limits are tripped. This significantly reduces repeated partial-parsing in the serving runtime.\n- For function/tool calls that reference files, we now require file metadata (content_type, size, sha256) in the function_call arguments. If missing, the compat layer computes sha256 and injects metadata before handing to the tool runtime. This prevents tool runtimes from having to re-read streams and reduces platform I/O.",
+            "score": 0.6304352283477783,
+            "retrieval_score": 0.4,
+            "rerank_score": 0.6304352283477783,
+            "section": "description",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "description"
+            }
+        },
+        {
+            "doc_id": "dsid_5c1e3a5f44c345ccb96e4159252eb660",
+            "chunk_index": 2,
+            "source_type": "github",
+            "title": "compat: strict media negotiation + per-file ingestion-rate-limits for tool attachments",
+            "text": "[GITHUB | compat: strict media negotiation + per-file ingestion-rate-limits for tool attachments | Section: release_notes]\nAdds stricter media-type negotiation in the OpenAI-compat layer for tool/file attachments, plus configurable per-file ingestion rate limits to protect streaming and tool-call stability. No breaking changes for well-formed clients; some malformed/ambiguous uploads will now be rejected instead of auto-coerced.",
+            "score": 0.42448413372039795,
+            "retrieval_score": 0.33333334,
+            "rerank_score": 0.42448413372039795,
+            "section": "release_notes",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "release_notes"
+            }
+        }
+    ],
+    "latency": {
+        "embed_ms": 204.95,
+        "search_ms": 8.03,
+        "retrieval_ms": 212.98,
+        "rerank_ms": 373.03,
+        "generate_ms": 2033.64,
+        "verify_ms": 0.03,
+        "total_ms": 2637.18
+    },
+    "retrieval_mode": "hybrid",
+    "source_types": [
+        "github"
+    ],
+    "rerank_enabled": true,
+    "rerank_candidates": 30
+}

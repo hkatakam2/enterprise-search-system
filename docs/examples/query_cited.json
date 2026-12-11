@@ -1,0 +1,135 @@
+{
+    "question": "What caused the brief p99 latency jump on the hosted text generation endpoint in us-west-2, and what mitigation was applied to bring it back down?",
+    "answer": "In us-west-2 (on serving-pool-gpu-03), the 99th-percentile token latency spike from ~120ms to ~260ms was caused by scheduler-induced batch reshaping combined with an insufficiently discriminative kernel cache key, which caused the runtime to mark an existing compiled kernel as incompatible and trigger repeated fallback to a safe path and recompilations under load [1]. To bring latency back down, engineers first rolled back the scheduler policy to the previous default (runtime-2.3.0 behavior) on a canary subset and then completed a full rollback to pre-2.3.1 scheduler behavior, after which 95p/99p latency trended back toward baseline over 30-45 minutes [1]. A draft follow-up mitigation was also created to tighten the cache key and add a guard to prevent recompilation during transient batch shape fluctuations [1].",
+    "citations": [
+        {
+            "chunk_num": 1,
+            "doc_id": "dsid_e25bd193a30949bab1c03a466ecbae5a",
+            "title": "Scheduler change triggered repeated kernel fallback and 99th-pct latency spike",
+            "source_type": "linear",
+            "chunk_index": 1,
+            "snippet": "[LINEAR | Scheduler change triggered repeated kernel fallback and 99th-pct latency spike | Section: timeline] 2026-03-09 03:14 UTC - Synthetic and customer telemetry: 99p token latency increases from ",
+            "section": "timeline"
+        }
+    ],
+    "abstained": false,
+    "abstention_reason": null,
+    "verification": {
+        "is_valid": true,
+        "attempts": 1,
+        "retried": false,
+        "violations": [],
+        "invalid_chunk_nums": [],
+        "fallback_abstained": false
+    },
+    "retrieved_chunks": [
+        {
+            "doc_id": "dsid_e25bd193a30949bab1c03a466ecbae5a",
+            "chunk_index": 1,
+            "source_type": "linear",
+            "title": "Scheduler change triggered repeated kernel fallback and 99th-pct latency spike",
+            "text": "[LINEAR | Scheduler change triggered repeated kernel fallback and 99th-pct latency spike | Section: timeline]\n2026-03-09 03:14 UTC - Synthetic and customer telemetry: 99p token latency increases from ~120ms to ~260ms on serving-pool-gpu-03 (us-west-2). Error rates low; throughput slightly higher.\n2026-03-09 03:18 UTC - Pager triggered for latency SLO breach; on-call alerted (Liam O'Connor).\n2026-03-09 03:25 UTC - Initial rollback of scheduler policy to previous default (runtime-2.3.0 behavior) applied to a canary subset; latency improved but not fully back to baseline.\n2026-03-09 04:05 UTC - Full rollback to scheduler behavior pre-2.3.1 completed; 95p/99p latency trending back toward baseline over 30-45 minutes.\n2026-03-09 05:00 UTC - Post-incident triage started; responsible teams: serving-runtime, compilation, scheduler.\n2026-03-10 09:00 UTC - Reproduction in staging: running mixed sequence-length workload reproduces repeated kernel fallback and spike in per-token p99. Confirmed kernel cache key mismatch when batch shape altered by scheduler heuristics.\n2026-03-11 14:30 UTC - Root cause hypothesis validated: scheduler-induced batch reshaping combined with an insufficiently discriminative kernel cache key caused the runtime to mark an existing compiled kernel as incompatible, triggering fallback to a safe path and subsequent recompilations under load.\n2026-03-12 10:00 UTC - Draft mitigation: tighten cache key and add guard to avoid recompilation during transient batch shape fluctuations. Tests in CI added and running.",
+            "score": 0.7923521995544434,
+            "retrieval_score": 0.15263158,
+            "rerank_score": 0.7923521995544434,
+            "section": "timeline",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "timeline"
+            }
+        },
+        {
+            "doc_id": "dsid_ddc1d3b94d4943b490e9d9e1082f7c9f",
+            "chunk_index": 0,
+            "source_type": "jira",
+            "title": "Intermittent cross-region egress surge when strict region pin enabled causing p99 latency spikes",
+            "text": "[JIRA | Intermittent cross-region egress surge when strict region pin enabled causing p99 latency spikes | Section: description]\nIssue summary: Customer reports intermittent spikes in p99 latency for generation requests after they enabled strict region pin (geo residency enforcement).\nImpact: Sporadic 400-800ms increases in p99 token latency and occasional streaming disconnects for a subset (~3-5%) of requests. Visible to production traffic for BrightHealth AI on their dedicated pool; customer sees higher tail latency and increased error budget burn.\nEnvironment: Dedicated capacity customer, strict region pin = enabled (strict_failover=true), primary region us-west, failover region us-east, model pinned to redwood-rlhf-13b, prod, observed primarily between 06:00-09:00 PDT and 18:00-19:00 PDT.\nSteps to reproduce:\n1) Customer issues a steady stream (200-300 rps) of 1-2k token generation requests to the hosted endpoint with region pin headers set to us-west.\n2) At capacity peaks or during short infra fluctuations, some requests are routed across a failover path to us-east despite strict pin being enabled.\n3) When cross-region egress occurs, p99 latency increases by ~400-800ms and some streaming sessions disconnect.\nObserved behavior:\n- Routing logs show multi-hop egress for a subset of pinned requests.\n- Autoscaling in dedicated pool reports transient inability to allocate new workers in us-west leading to routing decisions.\n- Edge gateway returns 502/streaming disconnect events correlated with cross-region hops.\nExpected behavior:\n- With strict region pin enabled, requests should either fail-fast or be queued/denied per policy rather than be silently routed cross-region.\nRelevant logs/metrics:\n- Traces: https://telemetry.redwood.internal/traces?traceId=abc123 (link sent to Eng)\n- Dashboard: /dashboards/dedicated/pools/us-west/p99-latency\n- Customer-provided sample request IDs: rQ2f8, rQ2f9, rQ3a2 (timestamps included in attached log snippet).\nTemporary workaround requested/used:\n- Support suggested toggling strict_failover=false to allow failover routing until root cause fixed. Customer applied and saw immediate reduction in p99 spikes but is concerned about data residency implications.",
+            "score": 0.7815478444099426,
+            "retrieval_score": 0.14285715,
+            "rerank_score": 0.7815478444099426,
+            "section": "description",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "section_key": "description"
+            }
+        },
+        {
+            "doc_id": "dsid_f50498892d3b407cb4c5adae7665dd1e",
+            "chunk_index": 8,
+            "source_type": "confluence",
+            "title": "On\u2011call priority pathways and comm scripting",
+            "text": "[CONFLUENCE | On\u2011call priority pathways and comm scripting | Section: Customer-facing communications (templates)]\n- Public status page template (short):\n  Title: Degraded generation performance in us-west-2\n  Summary: We are investigating increased latency for model generation in the us-west-2 region. Some customers may experience delayed responses or timeouts.\n  Impact: Partial regional degradation affecting ~18% of requests to us-west-2.\n  Next update: 30 minutes or earlier.\n  Mitigation: Traffic is being diverted to nearby regions and fallback models where compatible.\n  Owner: Incident bridge (link to bridge).\n\n- Escalated public status page (when fix deployed):\n  Title: Restoration in progress \u2014 us-west-2\n  Summary: A mitigation has been deployed that is restoring normal throughput. Latency is trending down; we will confirm recovery metrics and close the incident once SLO criteria are met.\n  Impact: Partial impact remains for sessions with >8k token prefixes until cache repopulation completes.\n  Next update: 1 hour.\n  Owner: Incident bridge.\n\n- Enterprise customer email/CS template (example):\n  Subject: Incident update \u2014 Degraded response times in us\u2011west\u20112 (Incident #12345)\n  Body:\n  Hello <Customer Name>,\n\n  We wanted to inform you of an ongoing incident affecting generation latency for the us-west-2 region. Our engineering team has identified high KV cache contention on a subset of hosts as the root cause. We have deployed traffic diversion to nearby pools and a targeted cache flush. Some sessions with long context windows may still see slower responses while caches repopulate.\n\n  Current status: Mitigation in progress; overall request success rate improved from 72% to 94% in the last 15 minutes.\n  ETA for full recovery: 60\u201390 minutes.\n  Actions taken: Traffic diversion, cache flush, autoscaling of affected pools.\n  Contact: Your Customer Success manager (cc'd) and incident bridge: <bridge link>.\n\n  We will follow up with a detailed post-incident report.",
+            "score": 0.7738497853279114,
+            "retrieval_score": 0.5,
+            "rerank_score": 0.7738497853279114,
+            "section": "Customer-facing communications (templates)",
+            "author": null,
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "heading": "Customer-facing communications (templates)"
+            }
+        },
+        {
+            "doc_id": "dsid_944893d4cb274d4c8f799fceb5b1891f",
+            "chunk_index": 3,
+            "source_type": "slack",
+            "title": "eng-runtime",
+            "text": "[SLACK | #eng-runtime]\nmorgan: jia: doing selector flip now: `./deployctl set-canary-config --pool canary-eu-west --kernel-selector 'prefer:matmul-v1 for seq<=2048'`\nsre-bot: deploy job started (job id d8f2). 3 nodes being updated.\nlina: after flip \u2014 re-aggregating: matmul-v2 p95 still high but traffic proportion to v2 dropped to 4%. overall p95 for the model dropped from 180ms->95ms in 5m window.\nmorgan: customer confirms lower latency in ticket. :thumbsup: but need long-term fix \u2014 matmul-v2 seems to degrade at tail.\ndevon: opening an incident PR to hold this \u2014 will bisect PRs that touched kernel selector / matmul path in last 2 weeks.\ncarlos: also check quantization path \u2014 4bit kernels had a fallback code path that can trigger extra copies when mixed-precision changes mid-seq. could explain spikes after token 200 when precision switches.\njia: good point. run quick check: query logs for events where precision_changed=true within a single request.\nlina: query: ``SELECT count(*) FROM request_events WHERE precision_changed=true AND ts > ...`` -> returns ~120 events in canary pool in last hour. baseline pool shows 3 events.\nmorgan: that's surprisingly high. are we enabling dynamic precision during generation?\ndevon: PR #4299 introduced a dynamic-quant switch to save tokens; it had a guard but might be misfiring for some seq shapes. adding to bisect list.\ncarlos: mitigation checklist: \n- pin kernel selector to matmul-v1 for now (done)\n- disable dynamic-quant switching in canary (safe flip)\n- add an autoscaling buffer to canary pool to reduce queueing while we investigate\njia: I'll disable dynamic-quant on canary: `./deployctl feature-toggle --canary canary-eu-west --feature dynamic-quant --state off`\nsre-bot: feature toggle applied to 3 clusters.\nlina: recomputing metrics: dynamic-quant events now ~2 in last 10m. overall p99 back to ~110ms.",
+            "score": 0.733681321144104,
+            "retrieval_score": 0.071428575,
+            "rerank_score": 0.733681321144104,
+            "section": "Turn 7",
+            "author": "morgan",
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "channel": "eng-runtime",
+                "participants": [
+                    "morgan"
+                ]
+            }
+        },
+        {
+            "doc_id": "dsid_378fba6c159a4e88a33941b2795e5c5f",
+            "chunk_index": 1,
+            "source_type": "slack",
+            "title": "eng-oncall",
+            "text": "[SLACK | #eng-oncall]\nSRE-Bot: config-change recorded: circuit_breaker, routing, quotas by Jordan, Samir, Maya.\n\nJordan (oncall): monitor: p95 dropped from 480ms -> 320ms within 2 minutes; p99 still jittery ~1.6s. We might need to flush/rehydrate KV caches for that pool.\n\nMaya R: rehydrate plan: warm prefixes from recent traffic via replay job: jobs/replay warm --model gpt-large --pool pool-dedicated-gpu-3 --top 1000. Kicking it now.\n\nSamir K: if KV misses are causing p99 tail, consider prefilling top-utterances and increasing local kv_cache_size to 1.5x for that pool. Quick patch: rbctl pool patch pool-dedicated-gpu-3 --kv-cache-mb 1536.\n\nAlex P: applied, let's watch error budget. Reminder: SLOs: p95 < 350ms, p99 < 1.8s for hosted-tier; current p95=310ms, p99=1.5-1.6s after mitigations.\n\nJordan (oncall): rolling back circuit breaker now? or keep for 15m to ensure stability?\n\nMaya R: keep for 15m then step down to failureThreshold=0.35. Also add alert escalation if p99 > 1.8s for 10m to paging.\n\nSamir K: added guardrail: if p95 > 400ms -> auto-route 20% of traffic to cheap-geo (eu-west-2) fallback model to reduce tail. Config: rbctl fallback create --trigger p95>400ms:10m --route 20%:eu-west-2:gpt-medium.\n\nAlex P: doc the runbook steps and customer comms: short note to CS about mitigations and expected improvement window (10-30m).\n\nJordan (oncall): will update incident thread and close if stable for 30m.\n\nMaya R: quick repro steps for follow-up: 1) reproduce with partner-X long prompt (paste sample) 2) hit /v1/generate at 120rps for 2 mins 3) verify kv_cache miss rate spikes in metrics.",
+            "score": 0.7178241014480591,
+            "retrieval_score": 0.2,
+            "rerank_score": 0.7178241014480591,
+            "section": "Turns 14-24",
+            "author": "SRE-Bot",
+            "timestamp": null,
+            "chunking_strategy": "source_aware",
+            "metadata": {
+                "channel": "eng-oncall",
+                "participants": [
+                    "SRE-Bot",
+                    "Jordan (oncall)",
+                    "Maya R",
+                    "Samir K",
+                    "Alex P"
+                ]
+            }
+        }
+    ],
+    "latency": {
+        "embed_ms": 292.86,
+        "search_ms": 12.9,
+        "retrieval_ms": 305.77,
+        "rerank_ms": 670.01,
+        "generate_ms": 12117.82,
+        "verify_ms": 0.06,
+        "total_ms": 13110.95
+    },
+    "retrieval_mode": "hybrid",
+    "source_types": null,
+    "rerank_enabled": true,
+    "rerank_candidates": 30
+}
