@@ -1,0 +1,11 @@
+.git
+.venv
+.env
+qdrant_storage
+data/raw
+eval_results
+tests
+__pycache__
+*.py[cod]
+.pytest_cache
+.DS_Store
